@@ -1,0 +1,10 @@
+﻿test_file,test_class,counterpart_split,counterpart_file,counterpart_class,duplicate_type,mse_same,note
+test/mild/15155.jpg,mild,train,train/moderate/46222.jpg,moderate,near,0.0009742026198036708,filename heuristic: numeric-id
+test/mild/15155.jpg,mild,train,train/moderate/46420.jpg,moderate,near,0.0009730893083449792,filename heuristic: numeric-id
+test/mild/15155.jpg,mild,val,val/moderate/46680.jpg,moderate,near,0.000988949017031165,filename heuristic: numeric-id
+test/mild/45475.jpg,mild,train,train/mild/45316.jpg,mild,near,0.000719297522930741,filename heuristic: numeric-id
+test/moderate/15696.jpg,moderate,train,train/mild/32129.jpg,mild,near,0.000544704688944084,filename heuristic: numeric-id
+test/moderate/15696.jpg,moderate,train,train/moderate/15695.jpg,moderate,near,0.003110009496415366,horizontal_flip; filename heuristic: numeric-id; adjacent numeric ids (likely same capture burst)
+test/moderate/16858.jpg,moderate,val,val/moderate/16414.jpg,moderate,near,0.0060678712298281685,horizontal_flip; filename heuristic: numeric-id
+test/severe/80028.jpg,severe,train,train/severe/80055.jpg,severe,exact,0.0,md5_identical(file bytes); decoded_identical; filename heuristic: numeric-id; KNOWN_PAIR
+test/severe/80028.jpg,severe,train,train/severe/80055_aug_1.jpg,severe,near,0.011396657488945711,horizontal_flip; filename heuristic: numeric-id; aug copy participates

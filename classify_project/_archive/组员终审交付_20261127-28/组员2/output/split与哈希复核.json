@@ -1,0 +1,162 @@
+{
+  "removal_list_frozen.csv": {
+    "n": 14,
+    "unique": 14,
+    "split_counts": {
+      "test": 5,
+      "train": 7,
+      "val": 2
+    },
+    "class_split": {
+      "test/mild": 2,
+      "train/moderate": 3,
+      "val/moderate": 2,
+      "train/mild": 2,
+      "test/moderate": 2,
+      "test/severe": 1,
+      "train/severe": 2
+    },
+    "sha256": "e5b2212af52f6b394174e77a7e5bb09bbb1361a34bb238247292bcf2fe977f93",
+    "test_map": {
+      "test/mild/15155.jpg": "0abb40da5e78822ab14cd970c8c004718e921365de6a93715b328903d6c11d23",
+      "test/mild/45475.jpg": "7681a136bdc88b7a647cd6a5addc0db1b17232e4a2669776ff42b915a46c2b24",
+      "test/moderate/15696.jpg": "9e40c4e8b994b1f75c1e9ecdf86b6536fc679cc5e9f84fc27e723075bc872d0d",
+      "test/moderate/16858.jpg": "a682ee590a51f549948a4a7c430d0297bb62ccdad7179203af64ed9a6f9e2b10",
+      "test/severe/80028.jpg": "1eca3f422c2f48d400ed722d3d73f7c84e254d032f02c2d96a49df113b90ef72"
+    }
+  },
+  "removal_list_B_frozen.csv": {
+    "n": 45,
+    "unique": 45,
+    "split_counts": {
+      "test": 5,
+      "train": 25,
+      "val": 15
+    },
+    "class_split": {
+      "test/mild": 2,
+      "train/moderate": 11,
+      "val/moderate": 6,
+      "train/mild": 6,
+      "test/moderate": 2,
+      "test/severe": 1,
+      "train/severe": 7,
+      "val/mild": 4,
+      "train/normal": 1,
+      "val/normal": 1,
+      "val/severe": 4
+    },
+    "sha256": "da07a7af247a711d3878c8b214cf93020bdf991486349785034e7530828a886d",
+    "test_map": {
+      "test/mild/15155.jpg": "0abb40da5e78822ab14cd970c8c004718e921365de6a93715b328903d6c11d23",
+      "test/mild/45475.jpg": "7681a136bdc88b7a647cd6a5addc0db1b17232e4a2669776ff42b915a46c2b24",
+      "test/moderate/15696.jpg": "9e40c4e8b994b1f75c1e9ecdf86b6536fc679cc5e9f84fc27e723075bc872d0d",
+      "test/moderate/16858.jpg": "a682ee590a51f549948a4a7c430d0297bb62ccdad7179203af64ed9a6f9e2b10",
+      "test/severe/80028.jpg": "1eca3f422c2f48d400ed722d3d73f7c84e254d032f02c2d96a49df113b90ef72"
+    }
+  },
+  "test_removal_maps_equal": true,
+  "test_prediction_path_labels_equal": true,
+  "duplicates": {
+    "total": 32,
+    "types": {
+      "exact": 5,
+      "near": 27
+    },
+    "split_pairs": {
+      "train/val": 23,
+      "test/train": 7,
+      "test/val": 2
+    }
+  },
+  "train_val_groups": [
+    [
+      "train/moderate/16788.jpg",
+      "train/moderate/16796.jpg",
+      "val/moderate/16794.jpg"
+    ],
+    [
+      "train/severe/80038.jpg",
+      "val/severe/80029.jpg"
+    ],
+    [
+      "train/severe/80052.jpg",
+      "val/severe/80024.jpg"
+    ],
+    [
+      "train/severe/32_left.jpg",
+      "val/severe/1003_left.jpg"
+    ],
+    [
+      "train/mild/15659.jpg",
+      "train/moderate/16978.jpg",
+      "val/mild/16976.jpg"
+    ],
+    [
+      "train/moderate/46420.jpg",
+      "train/moderate/46679.jpg",
+      "train/severe/46594.jpg",
+      "val/moderate/46680.jpg"
+    ],
+    [
+      "train/severe/45312.jpg",
+      "train/severe/45312_aug_1.jpg",
+      "val/severe/45311.jpg"
+    ],
+    [
+      "train/normal/32113.jpg",
+      "val/moderate/16414.jpg"
+    ],
+    [
+      "train/moderate/15695.jpg",
+      "val/normal/32114.jpg"
+    ],
+    [
+      "train/moderate/31843.jpg",
+      "train/moderate/31864.jpg",
+      "val/mild/15455.jpg"
+    ],
+    [
+      "train/mild/46280.jpg",
+      "train/moderate/45755.jpg",
+      "val/moderate/45756.jpg"
+    ],
+    [
+      "train/mild/30187.jpg",
+      "val/moderate/46666.jpg"
+    ],
+    [
+      "train/moderate/31429.jpg",
+      "val/moderate/46590.jpg"
+    ],
+    [
+      "train/normal/45160.jpg",
+      "val/normal/45159.jpg"
+    ],
+    [
+      "train/moderate/31728.jpg",
+      "val/mild/45881.jpg"
+    ],
+    [
+      "train/mild/30759.jpg",
+      "val/mild/30760.jpg"
+    ]
+  ],
+  "two_round_comparison": [
+    {
+      "arm": "A0",
+      "byte_equal": true,
+      "sha256": "0e1f2ff442a6737e169cbdedc9b3aae7d65c3b9a8ae83fe3b65ab73ae48e3376"
+    },
+    {
+      "arm": "A1",
+      "byte_equal": true,
+      "sha256": "1dcfece8d72ffd455d266a001e2dbce0b0247c0444f40da3bf8057c4d9919cef"
+    },
+    {
+      "arm": "A2",
+      "byte_equal": true,
+      "sha256": "5aaa68836a6a7e8110a4d0cfa2c801cfe2fa39785857638c4f86e885aa5de87e"
+    }
+  ]
+}

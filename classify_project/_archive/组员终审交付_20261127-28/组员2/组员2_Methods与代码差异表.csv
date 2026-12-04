@@ -1,0 +1,29 @@
+﻿编号,论文位置,论文表述,代码/配置证据,是否一致,分级,建议
+B01,3.1/4.1,两数据池相互独立；生成器只用train侧,"paper/论文全文_20261125.md:88–92,156–168；artifacts/splits/hrsevere_61_frozen.json:source/files/note",部分可核对；独立性无法确认,P2,61名单来源记录存在；跨池同图已在4.1承认，不能将数据池来源不同等同患者级独立；缺完整A域及合并池清单。
+B02,3.2/4.2,FiLM/zero_module/86.8M/CFM bd128,paper/论文全文_20261125.md §3.2/4.2；包内artifacts/code只提供分类器及split脚本,无法确认,P2,缺ddpm/train.py、CFM模型和配置；代码清单内无生成器，不能用分类器代码替代依据。
+B03,3.3,LPIPS低噪声门控、0.1及颜色正则0.01,paper/论文全文_20261125.md §3.3；registry/EXPERIMENTS.md DL-EX-013/014,无法确认,P2,登记可确认作者记录，缺损失实现、历史启动配置与checkpoint；不是独立实现证据。
+B04,3.4/4.3,六维权重门控及11模型相对分,paper/论文全文_20261125.md §3.4/4.3；缺eval_scripts/score_scheme.py、_scores.json,无法确认,P2,需提供评分实现和冻结输入才能复算；不作跨域分数或FID比较。
+B05,3.5,128从零、256微调；4seed×8条件,"paper/论文全文_20261125.md §3.5；registry/EXPERIMENTS.md DL-EX-029/031；artifacts/t3_pilot/A{1,2}_20261117.json:runs[].exposure.items",部分一致,P2,32合成文件名与曝光计数可核对；缺生成checkpoint与RGB/mask，无法核对条件像素及微调历史。
+B06,3.6,ResNet18@256、加权CE、30轮、batch16,"artifacts/code/train_classifier.py:195–199,353–355,364–378,540–544；artifacts/code/run_t3_pilot.sh:23–29；artifacts/t3_pilot/A*_20261117.json:size/weighted/pretrained/epochs",一致（配置及快照）,通过,T3明确使用ImageNet预训练；不能从配置记录推断历史字节级代码。
+B07,3.6/5.12,A0真实552，A1/A2池584无放回抽552；1050步,"artifacts/code/train_classifier.py:329–349,389–402；run_t3_pilot.sh:34–40；曝光与预算复核.csv",一致,通过,已重建所有逐图曝光及逐轮合成计数；A0自然遍历不与A1/A2逐batch配对。
+B08,3.6,冻结权重1.15/.985714/.985714/.907895,"artifacts/code/train_classifier.py:364–378；run_t3_pilot.sh:14,26；A*_20261117.json:class_weights_arg/runs[].class_weights_used",一致,通过,默认未传class-weights会按当前池重算；T3实际显式冻结，float32差异属数值表示。
+B09,3.6/5.12,同seed同抽样索引、每轮合成约5.5%,train_classifier.py:390–398；曝光与预算复核.csv；T3 JSON:runs[].exposure.items/epoch_stats,一致（计数与名称）,通过,独立以seed*100003+epoch重建randperm，匹配逐图count；同名条件不证明RGB条件内容相同。
+B10,3.6,严格确定性；预检6/6；初始化/首梯度/参数逐位一致,"train_classifier.py:40–50,589–595；run_t3_pilot.sh:10,16；T3 JSON:determinism；registry/EXPERIMENTS.md:1595–1607；test_deterministic_flag.py",开关一致；逐位训练无法确认,P1,5个开关单测不等于6项训练预检。缺T3_确定性模式预检原始报告、权重/梯度/取图顺序哈希；正文应标明登记依据与复核边界，待作者确认。
+B11,3.6/5.12,每5轮val QWK选checkpoint，test冻结后一次,"train_classifier.py:415–425,503–523；T3/口径A/B JSON:runs[].best_epoch/val_qwk；日志quiet模式",一致（静态与已选epoch）；历史无法完全确认,通过,T3/口径A/B关闭LA/DRC；best_epoch均5倍数。缺逐轮val预测，无法重算最优选择。
+B12,4.1,A移除14=7/2/5，B45=25/15/5,"artifacts/splits/removal_list{,_B}_frozen.csv:split/file/sha256；split与哈希复核.json；build_leakfix_split.py:24–32,57–90；build_removal_split.py:57–91",一致（清单）,通过,A=545/133/66；B=527/120/66。CSV记录哈希可计算；无源图/完整MANIFEST，不能重验像素哈希或实际目录。
+B13,4.1/5.12,口径B与A的test逐字节相同,"removal_list{,_B}_frozen.csv:test行相同；口径A/B预测images[].path/y_true相同；preflight_t4b.py:73–79",仅清单/路径相符；字节无法确认,P2,缺两份实际test图像或完整保留文件MANIFEST；不可把路径/标签一致当作图像字节验证。
+B14,4.1/5.12,B每轮527、33步、总990，类别权重重算,"run_t4_dedupB.sh:3–4,14–18,25–31,39；口径B JSON:epochs/class_weights_arg/runs[].optimizer_steps；曝光与预算复核.csv",一致,通过,B训练类计数119/134/129/145，N/(4*n)恢复权重；比1050少60步=5.714%，口径差异非仅去重。
+B15,4.1/7.1,32对=5exact+27near；A剩18对train-val；B排除13组,artifacts/splits/cross_split_audit_2026-11-06.csv；removal_list_B_frozen.csv:stage/group；split与哈希复核.json,一致（对已识别记录）,P2,原始32对中train-val为23，先按A移除端点后剩18；B新增13组31文件。不能误将原始23写成原始18，也不证明所有近重复已发现。
+B16,4.1/4.3/7.1,61训练名单、6潜在序列；FID63/72，61像素同,artifacts/splits/hrsevere_61_frozen.json:count/files/suspect_count；hrsevere_61_FROZEN.md；paper §4.3/7.1,名单可核对；像素/参照重叠无法确认,P2,61条及6条标注可计数，无val/test全清单和72张参照/像素；潜在同序列不等于已证明同眼。
+B17,4.1,239=163+76，移10+36后193=132+61；46归属两池,paper §4.1；registry/数字核查表_20261125.md:86；缺fundus/_removed_dups_sq256/MANIFEST.md及初始/终池全清单,算术一致；文件归属无法确认,P2,239−10−36=193、163−31=132、76−15=61只是算术，不替代46条逐文件集合对账；待作者提供清单。
+B18,4.2/4.3,11方法300张128px；后续60张、A域330,paper §4.2/4.3；registry/EXPERIMENTS.md DL-EX-001~022；缺eval_data全库和采样manifest,无法确认执行,P2,仅核对叙述与登记；缺生成评估脚本、图像和冻结采样清单，不据此保证横评实现一致。
+B19,4.4,仍为TSTR stub，正文已有T3与敏感性结果,paper/论文全文_20261125.md:194–196 对照 §3.6/5.12/6.3,占位已明示，但方法路径未闭合,P1,保留PhaseD未执行边界，同时明确实际T3协议在3.6、敏感性在4.1；避免4.4被当作已执行TSTR。待作者确认处理。
+B20,5.12及摘要/6.3,B逐seed −.0475/+.0034/+.0091，却写1/3正,"paper:405,413及摘要/6.3；registry/EXPERIMENTS.md:87,1825,1829；artifacts/t4_dedupB_20261125/summary_20261125.json:delta；配对差与区间复核.csv",冲突：2/3正 vs 原文1/3正；待作者确认,P0,并列保留原文与独立复算，不代作者选定；需统一摘要、结果、结论及登记中的计数。均值−.011652及跨零CI仍成立，但正向比例必须更正/确认。
+B21,5.12,三层配对均值与图像层bootstrap CI,"配对差与区间复核.csv；冻结预测独立复算.csv；registry/EXPERIMENTS.md:1647,1683；summarize_t4b.py:62–89",一致（独立复算）,通过,B=1000，Generator；官方/B seed20261117，A seed20261118。图像层分层共享索引，固定三个seed预测，不覆盖seed方差。
+B22,5.12,首轮与补跑JSON字节相同；9次指标一致,artifacts/t3_pilot/A*_20261117.json 与 run1_no_dump/A*_20261117.json；split与哈希复核.json:two_round_comparison,一致（文件层）,通过,三对sha256相等；只能证明交付两份结果相同，不能独立证明两次执行过程及最终权重逐位相同。
+B23,5.12/7.1,LA/DRC实现偏差已披露；T3不启用两方法,"train_classifier.py:231–245,364–378,464–523；T3 JSON:logit_adjust=false/drc=false；prior_B/submissions/B/B2_实现审计报告.md",一致,通过,LA加权CE叠加、DRC阶段1加权、阶段2每轮val选点仍在快照。T3 A1/A2只是合成分辨率标签，不是LA/DRC。
+B24,7.1/历史审计,no-pretrained历史无效；新版代码已修复,"artifacts/code/train_classifier.py:195–199,319,353,546,640；artifacts/code/test_no_pretrained_flag.py；artifacts/prior_B/submissions/B/train_classifier_current_numbered.txt:261",当前已修复；历史证据不回写,通过,不将旧缺陷说成新快照现存；修复不补齐历史执行hash。
+B25,7.1,历史代码版本/完整配置/日志未入包,paper §7.1；registry/EXPERIMENTS.md DL-EX-001~022；artifacts/t3_pilot、t3_dedup_sens_20261118、t4_dedupB_20261125日志与JSON存在,需限定历史范围,P1,DL-EX-001~022缺可执行配置与原始日志；T3/A/B有部分配置和日志，不能泛称全项目无日志。缺commit绑定、完整环境锁、checkpoint。
+B26,参数与默认行为,新增参数只显式传入才改变旧行为,"train_classifier.py:540–580；ThermalGuard:100–130；test_no_pretrained_flag.py；run_t3_pilot.sh:17,27",部分例外,P1,max-gpu-temp默认75会在CUDA启用，并非只显式传入才生效；no-pretrained修复改变该开关历史行为；护栏超时300秒可继续，并非硬温度上限。未证明影响已报告指标，需披露准确语义。
+B27,3.6/可复现性,确定性代价1.7–2.1×,任务书B4；registry/EXPERIMENTS.md:1595–1607；现有run_log只有正式耗时，无匹配非确定性计时基线,无法确认,P2,缺同配置确定/非确定成对walltime与计时边界；不以首轮/补跑耗时推导确定性开销。
+B28,7.1/伦理,无患者级标识、不能宣称患者独立；不含像素/权重,paper §7.1；artifacts/splits/hrsevere_61_FROZEN.md；输入文件完整扩展名扫描,披露一致；患者独立无法证明,P2,本次仅处理本地文本/JSON/CSV；外部仅查询指定公开仓库URL，无上传包内容。不得以去重后结果替代患者级外部验证。
